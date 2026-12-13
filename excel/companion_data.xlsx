@@ -1,0 +1,37 @@
+Crop Name,Type,Space Required,Cost,Expected Yield,Season,Water Requirement,companion_plants,incompatible_plants
+Tomato,Vegetable,10m²,$50,30kg,Winter,Moderate,Basil, Carrot, Onion,Potato
+Potato,Vegetable,15m²,$35,60kg,Winter,Moderate,Beans, Cabbage, Corn,Tomato, Sunflower
+Cucumber,Vegetable,8m²,$40,40kg,Summer,High,Corn, Lettuce, Radish,Potatoes, Sage
+Cauliflower,Vegetable,6m²,$60,25kg,Winter,Low,Dill, Onions, Beets,Strawberries
+Carrot,Vegetable,5m²,$30,20kg,Winter,Moderate,Peas, Lettuce, Rosemary,Dill
+Spinach,Vegetable,3m²,$20,15kg,Winter,High,Radish, Lettuce, Beans,Corn
+Radish,Vegetable,2m²,$15,10kg,Winter,Low,Carrots, Onions, Peas,Cucumber
+Chili,Vegetable,5m²,$25,15kg,Summer,Moderate,Tomato, Basil, Onion,Cabbage
+Eggplant,Vegetable,12m²,$40,35kg,Summer,Moderate,Beans, Tomato, Basil,Potatoes
+Bitter Gourd,Vegetable,10m²,$30,30kg,Summer,High,Radish, Spinach, Chili,Cabbage
+Mango,Fruit,50m²,$100,200kg,Summer,Moderate,Banana, Lemon, Guava,None
+Banana,Fruit,40m²,$90,150kg,Summer,High,Papaya, Lemon, Mango,None
+Papaya,Fruit,30m²,$60,100kg,Summer,High,Lemon, Banana, Guava,None
+Pineapple,Fruit,20m²,$50,70kg,Summer,Moderate,Lemon, Mango, Guava,None
+Lemon,Fruit,15m²,$25,50kg,Year-round,Low,Basil, Onion, Mint,None
+Guava,Fruit,25m²,$60,90kg,Summer,Moderate,Papaya, Mango, Lemon,None
+Orange,Fruit,40m²,$70,120kg,Winter,Moderate,Basil, Onion, Mint,None
+Apple,Fruit,45m²,$120,150kg,Winter,Moderate,Thyme, Rosemary, Onion,None
+Watermelon,Fruit,30m²,$50,100kg,Summer,High,Mint, Basil, Beans,None
+Sweet Potato,Vegetable,10m²,$40,50kg,Winter,Moderate,Beans, Corn, Cabbage,None
+Cabbage,Vegetable,8m²,$35,20kg,Winter,Low,Dill, Onions, Potatoes,Grapes
+Onion,Vegetable,6m²,$25,15kg,Winter,Low,Carrots, Lettuce, Beet,None
+Garlic,Vegetable,4m²,$30,10kg,Winter,Low,Onion, Carrots, Lettuce,None
+Mint,Herb,2m²,$15,5kg,Year-round,Moderate,Radish, Lettuce, Onion,None
+Basil,Herb,2m²,$15,4kg,Year-round,Moderate,Tomato, Pepper, Asparagus,None
+Coriander,Herb,2m²,$10,3kg,Year-round,Moderate,Onion, Radish, Basil,None
+Thyme,Herb,3m²,$18,2kg,Year-round,Low,Apple, Rosemary, Mint,None
+Rosemary,Herb,3m²,$20,3kg,Year-round,Low,Apple, Thyme, Onion,None
+Lettuce,Vegetable,6m²,$25,20kg,Winter,Moderate,Radish, Carrot, Cucumber,None
+Chard,Vegetable,5m²,$25,18kg,Winter,Moderate,Beans, Onion, Garlic,None
+Zucchini,Vegetable,8m²,$30,25kg,Summer,Moderate,Corn, Beans, Dill,Potatoes
+Brussels Sprouts,Vegetable,10m²,$35,25kg,Winter,Moderate,Garlic, Onion, Beans,Strawberries
+Asparagus,Vegetable,15m²,$45,30kg,Winter,Moderate,Basil, Tomato, Peppers,None
+Okra,Vegetable,6m²,$20,18kg,Summer,High,Corn, Beans, Eggplant,None
+Chayote,Vegetable,12m²,$40,35kg,Summer,Moderate,Radish, Carrot, Corn,None
+Sweet Corn,Vegetable,15m²,$30,60kg,Summer,High,Beans, Squash, Peas,None
