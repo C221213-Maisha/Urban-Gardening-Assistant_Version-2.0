@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Companion planting &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head" style="background:var(--sage); border-bottom-color:var(--sage-2);">
+  <div class="wrap">
+    <p class="breadcrumb">{% if current_farmer %}<a href="{% url 'dashboard_after_login' %}">My garden</a>{% else %}<a href="{% url 'dashboard' %}#tools">Tools</a>{% endif %} / Companion planting</p>
+    <h1>What grows well together?</h1>
+    <p class="lead">Name a crop to see the plants that help it, and the ones to keep in another bed or pot.</p>
+  </div>
+</section>
+
+<section class="section" data-tool="companion" data-endpoint="{% url 'get_companion_plants' %}">
+  <div class="wrap tool">
+    <form class="form-card tool-panel" id="companion-form" novalidate>
+      <div class="field">
+        <label for="crop">Crop</label>
+        <input type="text" id="crop" name="crop" list="crop-list" required autocomplete="off" placeholder="For example: Tomato">
+        <datalist id="crop-list">{% for c in crop_names %}<option value="{{ c }}">{% endfor %}</datalist>
+      </div>
+      <div class="field">
+        <span class="label" id="pop-label">Popular choices</span>
+        <div class="chips" role="group" aria-labelledby="pop-label">
+          {% for c in popular %}<button type="button" class="chip" data-crop="{{ c }}">{{ c }}</button>{% endfor %}
+        </div>
+      </div>
+      <div id="companion-status" role="status"></div>
+      <button type="submit" class="btn btn-primary btn-block">Find companions</button>
+    </form>
+
+    <div id="companion-results" aria-live="polite">
+      <div class="results-empty">
+        <h3>Companions will appear here</h3>
+        <p style="margin:0;">{{ crop_names|length }} crops are in the guide, from tomato and basil to mango and lemon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/garden.js' %}"></script>{% endblock %}
