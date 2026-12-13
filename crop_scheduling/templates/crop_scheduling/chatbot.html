@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crop planner &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head" style="background:var(--sage); border-bottom-color:var(--sage-2);">
+  <div class="wrap">
+    <p class="breadcrumb">{% if current_farmer %}<a href="{% url 'dashboard_after_login' %}">My garden</a>{% else %}<a href="{% url 'dashboard' %}#tools">Tools</a>{% endif %} / Crop planner</p>
+    <h1>Plan a season</h1>
+    <p class="lead">Enter your space, budget and season. You get the crops that will feed your household best, and what would make the plan even better.</p>
+  </div>
+</section>
+
+<section class="section" data-tool="planner" data-endpoint="{% url 'get_crop_schedule' %}">
+  <div class="wrap tool">
+    <form class="form-card tool-panel" id="planner-form" novalidate>
+      <div class="field">
+        <label for="space">Space you can plant</label>
+        <div class="input-row">
+          <input type="number" id="space" name="space" min="1" step="1" required placeholder="30">
+          <span class="input-unit">m²</span>
+        </div>
+        <span class="hint">A 3 m by 4 m balcony is 12 m².</span>
+      </div>
+      <div class="field">
+        <label for="budget">Budget</label>
+        <div class="input-row">
+          <input type="number" id="budget" name="budget" min="1" step="1" required placeholder="150">
+          <span class="input-unit">$</span>
+        </div>
+        <span class="hint">Seeds, seedlings and soil for the season.</span>
+      </div>
+      <div class="field">
+        <span class="label" id="season-label">Season</span>
+        <div class="seg" role="radiogroup" aria-labelledby="season-label">
+          <input type="radio" id="s-winter" name="season" value="Winter" checked><label for="s-winter">Winter</label>
+          <input type="radio" id="s-summer" name="season" value="Summer"><label for="s-summer">Summer</label>
+          <input type="radio" id="s-year" name="season" value="Year-round"><label for="s-year">All year</label>
+        </div>
+      </div>
+      <details class="more-options">
+        <summary>More options</summary>
+        <div class="field">
+          <label for="people">People who eat from the garden</label>
+          <input type="number" id="people" name="people" min="1" max="20" step="1" value="4">
+          <span class="hint">Used to show how many days of healthy eating the harvest gives.</span>
+        </div>
+        <div class="field">
+          <span class="label" id="water-label">Water you can give</span>
+          <div class="seg" role="radiogroup" aria-labelledby="water-label">
+            <input type="radio" id="w-low" name="water" value="low"><label for="w-low">Little</label>
+            <input type="radio" id="w-mod" name="water" value="moderate"><label for="w-mod">Some</label>
+            <input type="radio" id="w-high" name="water" value="high" checked><label for="w-high">Plenty</label>
+          </div>
+          <span class="hint">"Little" keeps to crops that need little water, for roofs far from a tap.</span>
+        </div>
+        <div class="field">
+          <span class="label" id="goal-label">Plan for</span>
+          <div class="seg seg-2" role="radiogroup" aria-labelledby="goal-label">
+            <input type="radio" id="g-harvest" name="objective" value="harvest"><label for="g-harvest">Most food</label>
+            <input type="radio" id="g-diet" name="objective" value="nutrition" checked><label for="g-diet">Healthy diet</label>
+          </div>
+          <span class="hint">"Healthy diet" favours fruit and vegetables. "Most food" counts every kilo, so it often picks potatoes.</span>
+        </div>
+        <div class="field">
+          <label for="variety">Different crops, at least</label>
+          <select id="variety" name="variety">
+            <option value="1" selected>Any number</option>
+            <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option>
+          </select>
+          <span class="hint">More kinds of crop means a more varied diet, sometimes for a little less food.</span>
+        </div>
+        <div class="field check">
+          <input type="checkbox" id="companions" name="companions" value="1" checked>
+          <label for="companions">Keep apart plants that are said to grow badly together</label>
+        </div>
+      </details>
+      <div id="planner-status" role="status"></div>
+      <button type="submit" class="btn btn-primary btn-block">Make my plan</button>
+    </form>
+
+    <div id="planner-results" aria-live="polite">
+      <div class="results-empty">
+        <h3>Your plan will appear here</h3>
+        <p style="margin:0;">You will see each crop with its space, cost and harvest, how many days of healthy eating the plan gives, and what a little more space or money would add.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/garden.js' %}"></script>{% endblock %}

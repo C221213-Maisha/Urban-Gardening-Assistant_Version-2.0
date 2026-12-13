@@ -1,0 +1,37 @@
+name,type,space_required,cost,expected_yield,season,water_requirement
+Tomato,Vegetable,10,$50 ,30kg,Winter,Moderate
+Potato,Vegetable,15,$35 ,60kg,Winter,Moderate
+Cucumber,Vegetable,8,$40 ,40kg,Summer,High
+Cauliflower,Vegetable,6,$60 ,25kg,Winter,Low
+Carrot,Vegetable,5,$30 ,20kg,Winter,Moderate
+Spinach,Vegetable,3,$20 ,15kg,Winter,High
+Radish,Vegetable,2,$15 ,10kg,Winter,Low
+Chili,Vegetable,5,$25 ,15kg,Summer,Moderate
+Eggplant,Vegetable,12,$40 ,35kg,Summer,Moderate
+Bitter Gourd,Vegetable,10,$30 ,30kg,Summer,High
+Mango,Fruit,50,$100 ,200kg,Summer,Moderate
+Banana,Fruit,40,$90 ,150kg,Summer,High
+Papaya,Fruit,30,$60 ,100kg,Summer,High
+Pineapple,Fruit,20,$50 ,70kg,Summer,Moderate
+Lemon,Fruit,15,$25 ,50kg,Year-round,Low
+Guava,Fruit,25,$60 ,90kg,Summer,Moderate
+Orange,Fruit,40,$70 ,120kg,Winter,Moderate
+Apple,Fruit,45,$120 ,150kg,Winter,Moderate
+Watermelon,Fruit,30,$50 ,100kg,Summer,High
+Sweet Potato,Vegetable,10,$40 ,50kg,Winter,Moderate
+Cabbage,Vegetable,8,$35 ,20kg,Winter,Low
+Onion,Vegetable,6,$25 ,15kg,Winter,Low
+Garlic,Vegetable,4,$30 ,10kg,Winter,Low
+Mint,Herb,2,$15 ,5kg,Year-round,Moderate
+Basil,Herb,2,$15 ,4kg,Year-round,Moderate
+Coriander,Herb,2,$10 ,3kg,Year-round,Moderate
+Thyme,Herb,3m²,$18 ,2kg,Year-round,Low
+Rosemary,Herb,3m²,$20 ,3kg,Year-round,Low
+Lettuce,Vegetable,6m²,$25 ,20kg,Winter,Moderate
+Chard,Vegetable,5m²,$25 ,18kg,Winter,Moderate
+Zucchini,Vegetable,8m²,$30 ,25kg,Summer,Moderate
+Brussels Sprouts,Vegetable,10m²,$35 ,25kg,Winter,Moderate
+Asparagus,Vegetable,15m²,$45 ,30kg,Winter,Moderate
+Okra,Vegetable,6m²,$20 ,18kg,Summer,High
+Chayote,Vegetable,12m²,$40 ,35kg,Summer,Moderate
+Sweet Corn,Vegetable,15m²,$30 ,60kg,Summer,High
