@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-label="The crop planner turning 30 square metres, 150 dollars and a winter season into a plan of lemon, spinach and radish that feeds four people for 78 days">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .lbl{font-size:13px;font-weight:600;fill:#18211C}
+  .val{font-size:14px;fill:#18211C}
+  .unit{font-size:13px;font-weight:600;fill:#4B5A50}
+  .seg{font-size:13px;font-weight:600}
+  .btn{font-size:14px;font-weight:700;fill:#FFFFFF}
+  .hd{font:700 22px Georgia,'Times New Roman',serif;fill:#18211C}
+  .crop{font:700 15px Georgia,'Times New Roman',serif;fill:#18211C}
+  .dt{font-size:12px;fill:#4B5A50}
+  .kg{font-size:12px;font-weight:700;fill:#2E6B45}
+  .proof{font-size:12.5px;font-weight:700;fill:#2E6B45}
+  .big{font:700 26px Georgia,'Times New Roman',serif;fill:#18211C}
+  .sub{font-size:12.5px;fill:#4B5A50}
+  .chip{font-size:12px;font-weight:600;fill:#4B5A50}
+  .it,.pf,.dy,.n,.wait{opacity:0;animation-duration:9s;animation-iteration-count:infinite}
+  .it,.pf,.dy{animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+  .n{animation-timing-function:steps(1,end)}
+  .press{animation:press 9s ease infinite;transform-origin:165px 370px}
+  .bar{animation:bar 9s cubic-bezier(.2,.7,.2,1) infinite;transform-origin:364px 0}
+  @keyframes press{0%,8.89%{transform:none}10.56%{transform:scale(.96)}12.78%,100%{transform:none}}
+  @keyframes it0{0%,14.33%{opacity:0;transform:translateY(8px)}18.33%,92.22%{opacity:1;transform:none}96.67%,100%{opacity:0;transform:none}} @keyframes it1{0%,18.78%{opacity:0;transform:translateY(8px)}22.78%,92.22%{opacity:1;transform:none}96.67%,100%{opacity:0;transform:none}} @keyframes it2{0%,23.22%{opacity:0;transform:translateY(8px)}27.22%,92.22%{opacity:1;transform:none}96.67%,100%{opacity:0;transform:none}}
+  @keyframes pf{0%,11.00%{opacity:0;transform:translateY(8px)}15.00%,92.22%{opacity:1;transform:none}96.67%,100%{opacity:0;transform:none}} @keyframes dy{0%,27.67%{opacity:0;transform:translateY(8px)}31.67%,92.22%{opacity:1;transform:none}96.67%,100%{opacity:0;transform:none}}
+  @keyframes wait{0%,11.11%{opacity:1}13.33%,96.67%{opacity:0}100%{opacity:1}}
+  @keyframes bar{0%,28.89%{transform:scaleX(0)}40.00%,92.22%{transform:scaleX(1)}96.67%,100%{transform:scaleX(0)}}
+  @keyframes n0{0%,28.78%{opacity:0}28.89%,34.44%{opacity:1}34.56%,100%{opacity:0}} @keyframes n26{0%,34.33%{opacity:0}34.44%,37.22%{opacity:1}37.33%,100%{opacity:0}} @keyframes n52{0%,37.11%{opacity:0}37.22%,40.00%{opacity:1}40.11%,100%{opacity:0}} @keyframes n78{0%,39.89%{opacity:0}40.00%,96.67%{opacity:1}96.78%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.it,.pf,.dy,.n78{opacity:1!important;animation:none!important}.n0,.n26,.n52,.wait{display:none}.bar,.press{animation:none}}
+</style>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="rgba(24,33,28,.10)"/></filter></defs>
+<rect width="880" height="420" rx="18" fill="#F5F1EA"/>
+<g filter="url(#sh)"><rect x="12" y="12" width="856" height="396" rx="14" fill="#FFFFFF" stroke="#D8D1C4"/></g>
+<rect x="24" y="24" width="282" height="372" rx="10" fill="#F5F1EA"/>
+<text class="hd" x="40" y="56" style="font-size:18px">Plan a season</text>
+<text class="lbl" x="40" y="88">Space you can plant</text><rect x="40" y="98" width="250" height="36" rx="8" fill="#FFFFFF" stroke="#D8D1C4"/><text class="val" x="54" y="121">30</text><text class="unit" x="276" y="121" text-anchor="end">m²</text>
+<text class="lbl" x="40" y="154">Budget</text><rect x="40" y="164" width="250" height="36" rx="8" fill="#FFFFFF" stroke="#D8D1C4"/><text class="val" x="54" y="187">150</text><text class="unit" x="276" y="187" text-anchor="end">$</text>
+<text class="lbl" x="40" y="220">People at home</text><rect x="40" y="230" width="250" height="36" rx="8" fill="#FFFFFF" stroke="#D8D1C4"/><text class="val" x="54" y="253">4</text>
+<rect x="40" y="298" width="78" height="32" rx="8" fill="#123d2c" stroke="#123d2c"/><text class="seg" x="79" y="319" text-anchor="middle" fill="#FFFFFF">Winter</text>
+<rect x="126" y="298" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#D8D1C4"/><text class="seg" x="165" y="319" text-anchor="middle" fill="#18211C">Summer</text>
+<rect x="212" y="298" width="78" height="32" rx="8" fill="#FFFFFF" stroke="#D8D1C4"/><text class="seg" x="251" y="319" text-anchor="middle" fill="#18211C">All year</text>
+<text class="lbl" x="40" y="288">Season</text>
+<g class="press"><rect x="40" y="348" width="250" height="40" rx="20" fill="#123d2c"/><text class="btn" x="165" y="373" text-anchor="middle">Make my plan</text></g>
+<text class="hd" x="340" y="60">Your winter plan</text>
+<rect x="720" y="40" width="120" height="26" rx="13" fill="#E4ECDF"/><text class="chip" x="780" y="57" text-anchor="middle" style="fill:#2E6B45">Healthy diet</text>
+<text class="sub wait" style="animation-name:wait" x="340" y="104">Choose your space, budget and season.</text>
+<g class="pf" style="animation-name:pf"><circle cx="348" cy="99" r="7" fill="#2E6B45"/><path d="M344.6 99.2l2.3 2.3 4-4.3" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="proof" x="362" y="104">This is the best possible mix for your space and budget</text></g>
+<g class="it" style="animation-name:it0">
+  <rect x="340" y="128" width="500" height="52" rx="10" fill="#FFFFFF" stroke="#D8D1C4"/>
+  <text class="crop" x="360" y="150">Lemon</text>
+  <text class="dt" x="360" y="168">15 m²  ·  $25  ·  low water</text>
+  <rect x="768" y="142" width="56" height="24" rx="12" fill="#E4ECDF"/>
+  <text class="kg" x="796" y="159" text-anchor="middle">50 kg</text>
+</g>
+<g class="it" style="animation-name:it1">
+  <rect x="340" y="190" width="500" height="52" rx="10" fill="#FFFFFF" stroke="#D8D1C4"/>
+  <text class="crop" x="360" y="212">Spinach, 3 beds</text>
+  <text class="dt" x="360" y="230">9 m²  ·  $60  ·  high water</text>
+  <rect x="768" y="204" width="56" height="24" rx="12" fill="#E4ECDF"/>
+  <text class="kg" x="796" y="221" text-anchor="middle">45 kg</text>
+</g>
+<g class="it" style="animation-name:it2">
+  <rect x="340" y="252" width="500" height="52" rx="10" fill="#FFFFFF" stroke="#D8D1C4"/>
+  <text class="crop" x="360" y="274">Radish, 3 beds</text>
+  <text class="dt" x="360" y="292">6 m²  ·  $45  ·  low water</text>
+  <rect x="768" y="266" width="56" height="24" rx="12" fill="#E4ECDF"/>
+  <text class="kg" x="796" y="283" text-anchor="middle">30 kg</text>
+</g>
+<g class="dy" style="animation-name:dy">
+  <rect x="340" y="318" width="500" height="64" rx="10" fill="#FBF0D2"/>
+  <text class="big n" style="animation-name:n0" x="364" y="352">0 days</text><text class="big n" style="animation-name:n26" x="364" y="352">26 days</text><text class="big n" style="animation-name:n52" x="364" y="352">52 days</text><text class="big n" style="animation-name:n78" x="364" y="352">78 days</text>
+  <text class="sub" x="364" y="371">of healthy eating for 4 people  ·  125 kg in total</text>
+  <rect x="600" y="338" width="216" height="8" rx="4" fill="#FFFFFF"/>
+  <rect class="bar" x="600" y="338" width="216" height="8" rx="4" fill="#F2C14E" style="transform-origin:600px 0"/>
+</g>
+</svg>
