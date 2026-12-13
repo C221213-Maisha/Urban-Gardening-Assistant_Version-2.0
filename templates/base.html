@@ -1,0 +1,77 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Urban Gardening Assistant{% endblock %}</title>
+  <meta name="description" content="{% block description %}Plan what to grow on a balcony or rooftop, fix plant problems, and find plants that grow well together.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/garden.css' %}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{% block brand_href %}{% if current_farmer %}{% url 'dashboard_after_login' %}{% else %}{% url 'dashboard' %}{% endif %}{% endblock %}">
+        {% include "partials/logo.html" %}
+        <span class="brand-name">Urban Gardening<span>Assistant</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        {% block nav %}{% if current_farmer %}{% include "partials/nav_app.html" %}{% else %}{% include "partials/nav_public.html" %}{% endif %}{% endblock %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="{% url 'dashboard' %}">
+            {% include "partials/logo.html" %}
+            <span class="brand-name">Urban Gardening<span>Assistant</span></span>
+          </a>
+          <p style="margin-top:18px; max-width:30em;">Plan what to grow on a balcony or rooftop, fix plant problems early, and pair plants that help each other.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="{% url 'crop_scheduler_chatbot' %}">Crop planner</a></li>
+            <li><a href="{% url 'pest_control_chatbot' %}">Pest guide</a></li>
+            <li><a href="{% url 'companion_planting_chatbot' %}">Companion planting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>About</h4>
+          <ul>
+            <li><a href="{% url 'about' %}">About the project</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'privacy' %}">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Urban Gardening Assistant</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy policy &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'dashboard' %}">Home</a> / Privacy policy</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">What we store about you, why, and how we look after it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2 style="margin-top:0;">What we collect</h2>
+    <p>When you sign up we store your name, your phone number and your password. The password is stored as a secure hash, never as plain text.</p>
+    <p>What you type into the crop planner, pest guide and companion planting tool is used to answer that request. It is not saved to your account.</p>
+
+    <h2>How we use it</h2>
+    <p>Your phone number and password let you log in. We do not use your details for marketing.</p>
+
+    <h2>Sharing</h2>
+    <p>We do not sell or share your personal information, except where the law requires it.</p>
+
+    <h2>Questions</h2>
+    <p>If you have a question about your data, use the <a href="{% url 'contact' %}">contact page</a>.</p>
+  </div>
+</section>
+{% endblock %}

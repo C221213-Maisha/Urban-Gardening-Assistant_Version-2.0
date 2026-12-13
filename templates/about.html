@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}About &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'dashboard' %}">Home</a> / About</p>
+    <h1>Small spaces can feed a household.</h1>
+    <p class="lead">Urban Gardening Assistant helps people in cities make good decisions about growing food on balconies, rooftops and in containers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start;">
+    <div class="prose">
+      <h2 style="margin-top:0;">Why we built it</h2>
+      <p>Most city growers have the same three questions. What should I plant in the space and budget I have? What is wrong with this plant? Which plants should go next to each other?</p>
+      <p>General advice rarely fits a particular balcony or roof. So every answer here is worked out from what you tell us about your own space, budget and plants.</p>
+      <h2>What each tool does</h2>
+      <p>The <b>crop planner</b> tells you what to grow this season to get the most fruit and vegetables from the space and money you have. It shows how many days of healthy eating that gives your household, what is holding the plan back, and what a little more space or money would add.</p>
+      <p>The <b>pest guide</b> helps you find out what is wrong with a plant, what to do about it, and which problem to deal with first.</p>
+      <p>The <b>companion planting</b> tool shows which plants grow well together and which to keep apart.</p>
+    </div>
+    <div class="form-card" style="background:var(--sage); border-color:var(--sage-2);">
+      <p class="eyebrow">Made for</p>
+      <div class="summary stat-words" style="grid-template-columns:1fr 1fr; margin-bottom:0;">
+        <div class="stat" style="background:var(--white);"><b>Balconies</b><span>a few pots by the window</span></div>
+        <div class="stat" style="background:var(--white);"><b>Rooftops</b><span>beds and tubs on the roof</span></div>
+        <div class="stat" style="background:var(--white);"><b>Small yards</b><span>a corner of open ground</span></div>
+        <div class="stat" style="background:var(--white);"><b>Families</b><span>growing food to eat at home</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight bg-stone">
+  <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px;">
+    <h2 style="margin:0;">Try it on your own space</h2>
+    <a href="{% url 'signup' %}" class="btn btn-primary">Create a free account</a>
+  </div>
+</section>
+{% endblock %}

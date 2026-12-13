@@ -1,0 +1,6 @@
+<a href="{% url 'dashboard' %}" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a>
+<a href="{% url 'dashboard' %}#tools">Tools</a>
+<a href="{% url 'about' %}" {% if request.path == '/about/' %}aria-current="page"{% endif %}>About</a>
+<a href="{% url 'contact' %}" {% if request.path == '/contact/' %}aria-current="page"{% endif %}>Contact</a>
+<a href="{% url 'login' %}" {% if request.path == '/users/login/' %}aria-current="page"{% endif %}>Log in</a>
+<a href="{% url 'signup' %}" class="btn btn-primary">Sign up free</a>

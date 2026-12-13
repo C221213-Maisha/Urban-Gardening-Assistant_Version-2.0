@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For balconies, rooftops and small yards</p>
+      <h1>Grow more food in the space you already have.</h1>
+      <p class="lead">Tell us how much room and money you have. We plan what to plant this season, help you sort out sick plants, and show which plants grow well side by side.</p>
+      <div class="hero-actions">
+        <a href="{% url 'signup' %}" class="btn btn-accent">Create a free account</a>
+        <a href="#tools" class="btn btn-outline">See the tools</a>
+      </div>
+      <p class="hero-note">Free to use. No app to install.</p>
+    </div>
+
+    <div class="plan-card" aria-label="Example of a season plan">
+      <div class="plan-card-top">
+        <strong>Winter plan</strong>
+        <span>30 m² &middot; $150 budget</span>
+      </div>
+      <div class="plan-row">
+        <b>Lemon</b><span class="tag">50 kg</span>
+        <small>15 m² &middot; $25 &middot; low water</small>
+      </div>
+      <div class="plan-row">
+        <b>Spinach, 3 beds</b><span class="tag">45 kg</span>
+        <small>9 m² &middot; $60 &middot; high water</small>
+      </div>
+      <div class="plan-row">
+        <b>Radish, 3 beds</b><span class="tag">30 kg</span>
+        <small>6 m² &middot; $45 &middot; low water</small>
+      </div>
+      <div class="plan-card-foot">
+        <span>78 days of fruit and vegetables for 4</span><span>125 kg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Three tools</p>
+      <h2>Everything a small-space grower needs to decide</h2>
+      <p class="lead">Each tool answers one practical question about your own space, for winter, summer or all year.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="{% url 'crop_scheduler_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="planner" %}</div>
+        <h3>Crop planner</h3>
+        <p>Enter your space, budget and season. Get the crops that will feed your household best, and see how many days of healthy eating they give.</p>
+        <span class="text-link">Plan a season</span>
+      </a>
+      <a class="card" href="{% url 'pest_control_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="pest" %}</div>
+        <h3>Pest and disease guide</h3>
+        <p>Pick what you see on your plants, such as yellow leaves or white powder. Get the likely cause, what to do, and how serious it is.</p>
+        <span class="text-link">Check a plant</span>
+      </a>
+      <a class="card" href="{% url 'companion_planting_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="companion" %}</div>
+        <h3>Companion planting</h3>
+        <p>Name a crop to see which plants help it grow and which ones to keep away from it, so every pot and bed works harder.</p>
+        <span class="text-link">Find companions</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-forest">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From an empty rooftop to a season plan in a few minutes</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Describe your space</h3>
+        <p>How many square metres you can plant, what you can spend, and which season you are planning for.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Get a plan that fits</h3>
+        <p>The planner chooses crops that stay inside your space and budget, with the yield and water needs of each.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Keep plants healthy</h3>
+        <p>Use the pest guide when something looks wrong, and companion planting to decide what goes next to what.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-stone">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Why it helps</p>
+      <h2>Advice for your space, not a general rule.</h2>
+      <p class="lead">Every answer is worked out from what you tell us, so it fits your balcony or roof, your budget and your family.</p>
+      <a href="{% url 'about' %}" class="text-link">Read about the project</a>
+    </div>
+    <ul class="facts">
+      <li><span class="dot">1</span><div><b>The best plan for what you have</b><span>No other mix of crops gives you more food within your space and budget. You also see what is holding the plan back.</span></div></li>
+      <li><span class="dot">2</span><div><b>Know what to fix first</b><span>Find the likely cause of a problem, what to do about it, and how urgent it is.</span></div></li>
+      <li><span class="dot">3</span><div><b>Better neighbours</b><span>See which plants help each other and which to keep apart, so you can plan beds and pots.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px;">
+    <div>
+      <h2 style="margin:0 0 6px;">Ready to plan your first season?</h2>
+      <p class="muted" style="margin:0;">It takes about two minutes to sign up.</p>
+    </div>
+    <a href="{% url 'signup' %}" class="btn btn-primary">Create a free account</a>
+  </div>
+</section>
+{% endblock %}

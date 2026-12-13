@@ -1,0 +1,5 @@
+<a href="{% url 'dashboard_after_login' %}" {% if request.path == '/dashboard_after_login/' %}aria-current="page"{% endif %}>My garden</a>
+<a href="{% url 'crop_scheduler_chatbot' %}" {% if request.path == '/crop_scheduler_chatbot/' %}aria-current="page"{% endif %}>Crop planner</a>
+<a href="{% url 'pest_control_chatbot' %}" {% if request.path == '/pest_control_chatbot/' %}aria-current="page"{% endif %}>Pest guide</a>
+<a href="{% url 'companion_planting_chatbot' %}" {% if request.path == '/companion_planting_chatbot/' %}aria-current="page"{% endif %}>Companions</a>
+<form method="post" action="{% url 'logout' %}" class="nav-form">{% csrf_token %}<button type="submit" class="btn btn-outline">Log out</button></form>

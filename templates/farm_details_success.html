@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Details saved &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:640px;">
+    <div class="form-card" style="text-align:center;">
+      <p class="eyebrow">Saved</p>
+      <h1 style="font-size:2.4rem;">Your farm details are saved</h1>
+      <p class="lead" style="margin:0 auto 28px;">Thank you. Your details are stored and ready for your next plan.</p>
+      <a href="{% url 'dashboard_after_login' %}" class="btn btn-primary">Back to my garden</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

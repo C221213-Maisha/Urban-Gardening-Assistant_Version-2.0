@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Edit details &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'dashboard_after_login' %}">My garden</a> / Edit details</p>
+    <h1>Your details</h1>
+    <p class="lead">Update your name or phone number, or choose a new password.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:640px;">
+    <form class="form-card" method="post" action="{% url 'edit_details' %}">
+      {% csrf_token %}
+      {% if form.errors %}<div class="alert alert-error" role="alert">Please check the fields marked below.</div>{% endif %}
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required maxlength="255" autocomplete="name" value="{{ form.name.value|default:'' }}">
+        {% for err in form.name.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" required inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" value="{{ form.phone.value|default:'' }}">
+        <span class="hint">11 digits, for example 01712345678.</span>
+        {% for err in form.phone.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="new_password">New password <span class="muted">(leave empty to keep your password)</span></label>
+        <input type="password" id="new_password" name="new_password" autocomplete="new-password">
+        {% for err in form.new_password.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="confirm_password">Confirm new password</label>
+        <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password">
+        {% for err in form.confirm_password.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        <label for="current_password">Current password</label>
+        <input type="password" id="current_password" name="current_password" required autocomplete="current-password">
+        <span class="hint">Needed to save any change.</span>
+        {% for err in form.current_password.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a href="{% url 'dashboard_after_login' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

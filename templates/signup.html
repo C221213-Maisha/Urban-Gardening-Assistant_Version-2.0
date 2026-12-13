@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <div class="auth-side">
+    <p class="eyebrow" style="color:var(--butter);">Free account</p>
+    <h1>Turn a balcony or rooftop into a working garden.</h1>
+    <ul class="facts" style="margin-top:28px;">
+      <li><span class="dot">1</span><div><b>A plan that fits</b><span>Crops chosen for your space, budget and season.</span></div></li>
+      <li><span class="dot">2</span><div><b>Answers when plants struggle</b><span>Likely causes, fixes and how serious it is.</span></div></li>
+      <li><span class="dot">3</span><div><b>Better neighbours</b><span>Which plants to grow together, and which to keep apart.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="auth-main">
+    <div class="form-card">
+      <h2>Create your account</h2>
+      <p class="muted">It takes about two minutes.</p>
+
+      {% if messages %}{% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+      {% endfor %}{% endif %}
+      {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+      <form method="POST" action="{% url 'signup' %}" class="django-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<span class="hint">{{ field.help_text }}</span>{% endif %}
+            {% for err in field.errors %}<span class="hint field-error">{{ err }}</span>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <p class="form-foot">Already have an account? <a href="{% url 'login' %}" class="text-link">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

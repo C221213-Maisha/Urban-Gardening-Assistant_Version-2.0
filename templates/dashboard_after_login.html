@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}My garden &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head" style="background:var(--sage); border-bottom-color:var(--sage-2);">
+  <div class="wrap">
+    {% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+    <p class="eyebrow">My garden &middot; {{ current_farmer.name }}</p>
+    <h1>What would you like to do today?</h1>
+    <p class="lead">Start with the crop planner if you are setting up a new season. Use the other two tools whenever a question comes up.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cards">
+      <a class="card" href="{% url 'crop_scheduler_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="planner" %}</div>
+        <h3>Plan a season</h3>
+        <p>Get the best crop mix for your space and budget, and see how many days of healthy eating it gives.</p>
+        <span class="text-link">Open the crop planner</span>
+      </a>
+      <a class="card" href="{% url 'pest_control_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="pest" %}</div>
+        <h3>Check a sick plant</h3>
+        <p>Choose the symptoms you see and get the likely cause, the fix and how serious it is.</p>
+        <span class="text-link">Open the pest guide</span>
+      </a>
+      <a class="card" href="{% url 'companion_planting_chatbot' %}">
+        <div class="icon">{% include "partials/tool_icons.html" with icon="companion" %}</div>
+        <h3>Pair your plants</h3>
+        <p>See which plants grow well next to a crop and which ones to keep apart.</p>
+        <span class="text-link">Open companion planting</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight bg-stone">
+  <div class="wrap split">
+    <div>
+      <h2>Your details</h2>
+      <p class="muted">Keep your name and phone number up to date.</p>
+      <a href="{% url 'edit_details' %}" class="btn btn-outline">Edit my details</a>
+    </div>
+    <ul class="facts">
+      <li><span class="dot">1</span><div><b>Start with the season</b><span>Winter suits tomato, potato and carrot; summer suits cucumber, okra and bitter gourd.</span></div></li>
+      <li><span class="dot">2</span><div><b>Leave room to walk</b><span>Plan for about one fifth less than your full space so you can reach every plant.</span></div></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Log in &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <div class="auth-side">
+    <p class="eyebrow" style="color:var(--butter);">Welcome back</p>
+    <h1>Pick up where your garden left off.</h1>
+    <ul class="facts" style="margin-top:28px;">
+      <li><span class="dot">1</span><div><b>Plan the next season</b><span>Space, budget and season in, crop plan out.</span></div></li>
+      <li><span class="dot">2</span><div><b>Check a sick plant</b><span>Symptoms in, cause and fix out.</span></div></li>
+      <li><span class="dot">3</span><div><b>Pair your plants</b><span>Good and bad neighbours for each crop.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="auth-main">
+    <div class="form-card">
+      <h2>Log in</h2>
+      <p class="muted">Use the phone number you signed up with.</p>
+
+      {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+      {% if messages %}{% for message in messages %}<div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}" role="status">{{ message }}</div>{% endfor %}{% endif %}
+
+      <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="numeric" placeholder="01XXXXXXXXX" value="{{ phone|default:'' }}">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+
+      <p class="form-foot">New here? <a href="{% url 'signup' %}" class="text-link">Create a free account</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

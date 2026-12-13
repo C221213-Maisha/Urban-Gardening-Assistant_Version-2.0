@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Contact &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{% url 'dashboard' %}">Home</a> / Contact</p>
+    <h1>Get in touch</h1>
+    <p class="lead">Questions about the tools, a crop we should add, or a problem with your account.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start;">
+    <form class="form-card" id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <div id="contact-status" role="status"></div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+    </form>
+
+    <div>
+      <h2>Before you write</h2>
+      <ul class="facts">
+        <li><span class="dot">1</span><div><b>Plant problem?</b><span>The <a href="{% url 'pest_control_chatbot' %}">pest guide</a> covers 24 common symptoms.</span></div></li>
+        <li><span class="dot">2</span><div><b>Missing a crop?</b><span>Tell us its name and season, and we will look at adding it.</span></div></li>
+        <li><span class="dot">3</span><div><b>Account trouble?</b><span>Include the phone number you signed up with.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // The site has no mail service connected yet, so the form checks the fields and says so plainly.
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('contact-status');
+    if (!this.checkValidity()) {
+      status.className = 'alert alert-error';
+      status.textContent = 'Please fill in your name, a valid email address and a message.';
+      return;
+    }
+    status.className = 'alert alert-info';
+    status.textContent = 'Thank you. Sending messages is not switched on yet in this version of the site.';
+  });
+</script>
+{% endblock %}
