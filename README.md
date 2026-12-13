@@ -43,6 +43,9 @@ Urban Gardening Assistant is a website for people who grow food on a balcony, a 
 The crop planner is the heart of it. Enter your space, your budget and the season, and it picks the mix of crops that gives your household the most food. It tells you how many days of healthy eating that harvest gives your family, what is holding the plan back, and what a little more space or money would add.
 
 > [!NOTE]
+> This is the updated version of Urban Gardening Assistant and replaces the earlier repository of the project. It adds a new crop planner that finds the best possible plan, a redesigned site that works on phones, and security fixes.
+
+> [!TIP]
 > All three tools are free and work without an account. An account only saves your details for next time.
 
 <br>
@@ -226,8 +229,8 @@ PythonAnywhere's free plan keeps the SQLite file between restarts, so accounts a
 1. Make a free account at pythonanywhere.com and open a **Bash console**.
 2. Get the code and install it:
    ```bash
-   git clone https://github.com/YOUR-NAME/YOUR-REPO.git
-   cd YOUR-REPO
+   git clone https://github.com/YOUR-NAME/Urban-Gardening-Assistant_Version-2.0.git
+   cd Urban-Gardening-Assistant_Version-2.0
    python3.13 -m venv venv
    source venv/bin/activate
    pip install -r requirements.txt
@@ -245,14 +248,14 @@ PythonAnywhere's free plan keeps the SQLite file between restarts, so accounts a
    python manage.py collectstatic
    ```
 5. **Web** tab: **Add a new web app**, **Manual configuration**, Python 3.13. Then set:
-   - **Source code:** `/home/yourname/YOUR-REPO`
-   - **Virtualenv:** `/home/yourname/YOUR-REPO/venv`
-   - **Static files:** URL `/static/`, directory `/home/yourname/YOUR-REPO/staticfiles`
+   - **Source code:** `/home/yourname/Urban-Gardening-Assistant_Version-2.0`
+   - **Virtualenv:** `/home/yourname/Urban-Gardening-Assistant_Version-2.0/venv`
+   - **Static files:** URL `/static/`, directory `/home/yourname/Urban-Gardening-Assistant_Version-2.0/staticfiles`
    - **Force HTTPS:** on
 6. Open the **WSGI configuration file** link, delete everything in it and paste:
    ```python
    import os, sys
-   path = "/home/yourname/YOUR-REPO"
+   path = "/home/yourname/Urban-Gardening-Assistant_Version-2.0"
    if path not in sys.path:
        sys.path.insert(0, path)
    os.environ["DJANGO_SETTINGS_MODULE"] = "smart_farming_assistant.settings"
