@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pest guide &middot; Urban Gardening Assistant{% endblock %}
+
+{% block content %}
+<section class="page-head" style="background:var(--sage); border-bottom-color:var(--sage-2);">
+  <div class="wrap">
+    <p class="breadcrumb">{% if current_farmer %}<a href="{% url 'dashboard_after_login' %}">My garden</a>{% else %}<a href="{% url 'dashboard' %}#tools">Tools</a>{% endif %} / Pest guide</p>
+    <h1>What is wrong with my plant?</h1>
+    <p class="lead">Choose everything you can see. You will get the likely problem, what to do about it, and how serious it is.</p>
+  </div>
+</section>
+
+<section class="section" data-tool="pest" data-endpoint="{% url 'pest_chatbot' %}">
+  <div class="wrap tool">
+    <form class="form-card tool-panel" id="pest-form" novalidate>
+      <div class="field">
+        <span class="label" id="sym-label">What do you see?</span>
+        <div class="chips chips-scroll" role="group" aria-labelledby="sym-label">
+          {% for s in symptoms %}<button type="button" class="chip" aria-pressed="false" data-value="{{ s }}">{{ s }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="field">
+        <label for="other">Something else</label>
+        <input type="text" id="other" name="other" placeholder="For example: spots">
+        <span class="hint">Separate several symptoms with commas.</span>
+      </div>
+      <div id="pest-status" role="status"></div>
+      <button type="submit" class="btn btn-primary btn-block">Check my plant</button>
+    </form>
+
+    <div id="pest-results" aria-live="polite">
+      <div class="results-empty">
+        <h3>The diagnosis will appear here</h3>
+        <p style="margin:0;">Each problem comes with a fix and a severity score from 1 (minor) to 10 (act now).</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/garden.js' %}"></script>{% endblock %}
