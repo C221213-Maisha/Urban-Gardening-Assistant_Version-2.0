@@ -1,0 +1,17 @@
+# Secrets and local settings
+.env
+
+# Local database (contains user accounts); create it with "python manage.py migrate"
+db.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv*/
+.venv/
+env/
+
+# Collected static files (created by "python manage.py collectstatic")
+staticfiles/
